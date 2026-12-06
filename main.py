@@ -18,6 +18,10 @@ def main() -> int:
         return 1
     if "\n" in ENTRY or "\r" in ENTRY:
         return 1
+    try:
+        compile(ENTRY, "<entry>", "exec")
+    except SyntaxError:
+        return 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
